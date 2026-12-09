@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' blob: data: https://docs.google.com https://*.googleusercontent.com; worker-src 'self' blob:">
+<title>Глоссарий</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='3' width='24' height='26' rx='3' fill='%23111312'/%3E%3Ctext x='16' y='22' font-size='15' text-anchor='middle' fill='%2314804A' font-family='sans-serif'%3E%E6%96%87%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="glossary">
+<header class="masthead compact-head">
+  <div class="wrap">
+    <nav class="toolnav" aria-label="Инструменты">
+      <a href="index.html">Обезличивание</a>
+      <a href="glossary.html" aria-current="page">Глоссарий</a>
+    </nav>
+    <h1>Глоссарий 中文 – русский</h1>
+    <p class="lead">Технические термины отдела. Ищите по иероглифам, по-русски или пиньинем без тонов.</p>
+    <div class="searchbar">
+      <input id="g-query" type="search" placeholder="端子柜, кроссовый шкаф или duanzigui" autocomplete="off" aria-label="Поиск термина">
+    </div>
+    <p id="g-status" class="g-status">Загружаю глоссарий…</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="folder-tabs" role="tablist" aria-label="Раздел">
+    <button class="mode-btn active" data-mode="g-search" role="tab">Поиск</button>
+    <button class="mode-btn" data-mode="g-check" role="tab">Проверить документ</button>
+    <button class="mode-btn" data-mode="g-export" role="tab">Выгрузить</button>
+  </nav>
+
+  <div id="g-search" class="mode sheet">
+    <div class="g-filters">
+      <div id="g-topics" class="g-topics" role="group" aria-label="Тема"></div>
+      <label class="g-select">Статус
+        <select id="g-status-filter">
+          <option value="">все</option>
+          <option value="yes">проверено</option>
+          <option value="no">не проверено</option>
+        </select>
+      </label>
+    </div>
+    <p id="g-count" class="muted small"></p>
+    <div id="g-list" class="g-list"></div>
+  </div>
+
+  <div id="g-check" class="mode sheet" hidden>
+    <section class="step">
+      <h2><span class="num">1</span>Загрузите документ или вставьте текст</h2>
+      <div id="g-drop" class="drop" tabindex="0" role="button">
+        <span class="drop-icon" aria-hidden="true"></span>
+        <span><strong>Перетащите документ сюда</strong> или нажмите, чтобы выбрать</span>
+        <small>Word (.docx), Excel (.xlsx), PDF, текст (.txt), на китайском или русском. Файл не покидает ваш компьютер.</small>
+      </div>
+      <input id="g-file" type="file" accept=".docx,.xlsx,.pdf,.txt" hidden>
+      <p id="g-file-name" class="muted small"></p>
+      <textarea id="g-text" rows="5" placeholder="Или вставьте сюда текст"></textarea>
+      <div class="actions"><button id="g-check-btn" class="btn primary main-action">Найти термины</button></div>
+    </section>
+    <section class="step" id="g-found-step" hidden>
+      <h2><span class="num">2</span>Термины в документе</h2>
+      <p id="g-found-summary"></p>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="g-found-list" role="tab">Список</button>
+        <button class="tab" data-tab="g-found-preview" role="tab">Текст с подсветкой</button>
+      </div>
+      <div id="g-found-list" class="tab-panel"></div>
+      <div id="g-found-preview" class="tab-panel preview" hidden></div>
+      <div class="actions">
+        <button id="g-found-xlsx" class="btn primary">Скачать термины документа (Excel)</button>
+        <button id="g-found-tbx" class="btn">Для программ перевода (TBX)</button>
+      </div>
+      <p class="muted small">Новых терминов, которых ещё нет в глоссарии, страница не находит. Чтобы пополнить глоссарий, пришлите документ Claude.</p>
+    </section>
+  </div>
+
+  <div id="g-export" class="mode sheet" hidden>
+    <section class="step">
+      <h2><span class="num">1</span>Что выгрузить</h2>
+      <fieldset class="choice g-scope"><legend>Термины</legend>
+        <label class="radio"><input type="radio" name="g-scope" value="all" checked><span><b>Весь глоссарий</b> <span id="g-scope-all" class="muted"></span></span></label>
+        <label class="radio"><input type="radio" name="g-scope" value="filter"><span><b>Как на вкладке «Поиск»</b> <span id="g-scope-filter" class="muted"></span>
+          <span class="hint">С учётом поиска, темы и статуса.</span></span></label>
+        <label class="radio"><input type="radio" name="g-scope" value="found"><span><b>Найденные в документе</b> <span id="g-scope-found" class="muted"></span>
+          <span class="hint">После проверки документа на соседней вкладке.</span></span></label>
+      </fieldset>
+    </section>
+    <section class="step">
+      <h2><span class="num">2</span>В каком формате</h2>
+      <div class="g-formats">
+        <button class="g-format" data-format="xlsx"><b>Excel</b><span>Все колонки: иероглифы, пиньинь, перевод, тема, источник, статус.</span></button>
+        <button class="g-format" data-format="pairs"><b>Две колонки CSV</b><span>Китайский и русский без пояснений. Для DeepL и других сервисов перевода.</span></button>
+        <button class="g-format" data-format="tbx"><b>TBX</b><span>Для программ перевода: Trados, memoQ, Smartcat.</span></button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="busy" class="busy" hidden>
+  <div class="busy-box"><div class="spinner"></div><p id="busy-text"></p><div class="bar"><div id="busy-bar"></div></div></div>
+</div>
+
+<footer class="wrap footer">Глоссарий хранится в Google Таблице. Новые термины добавляет Claude из присланных документов, статус «проверено» ставится в самой таблице.</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

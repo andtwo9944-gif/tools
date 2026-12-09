@@ -15,9 +15,15 @@ window.ANON_CONFIG = {
   // PERSON, DOB, PHONE, EMAIL, ADDRESS, PASSPORT, SNILS, INN, KPP, OGRN, BIK, ACCOUNT, CARD, ORG, MONEY
   disabledTypes: [],
 
-  // Вид меток по умолчанию: 'ru' — [ФИО 1], 'code' — [PER_1] (для перевода)
+  // Чем заменять данные по умолчанию: 'ru' — понятными метками [ФИО 1], 'code' — кодами для перевода [PER_1]
   tagStyle: 'ru',
 
   // Как сохранять PDF по умолчанию: 'pdf' — картинки, 'docx' — документ Word с текстом
   pdfAs: 'pdf',
+
+  // Google Таблица с глоссарием (часть ссылки между /d/ и /edit). Таблица должна быть открыта по ссылке на просмотр.
+  glossarySheetId: '1YqYkoPvb0cirj-46IwXyy7S4cDlxxcBmHavXk1KmWDM',
+
+  // Не скрывать при обезличивании термины из глоссария (true / false)
+  glossaryNeverHide: true,
 };

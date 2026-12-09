@@ -199,3 +199,65 @@ mark.off { background: none; outline: 1px dashed var(--ink-3); text-decoration: 
   .file { grid-template-columns: auto 1fr auto; }
   .file .fsize { display: none; }
 }
+
+/* ---------- навигация между инструментами ---------- */
+.toolnav { display: flex; gap: 4px; margin: -18px 0 26px; }
+.toolnav a { color: #AEB4B0; text-decoration: none; font-weight: 500; font-size: .95rem; padding: 7px 12px; border-radius: 6px; }
+.toolnav a:hover { color: #fff; background: #222523; }
+.toolnav a[aria-current="page"] { color: #fff; background: #262927; box-shadow: inset 0 -2px 0 var(--stamp); }
+
+/* ---------- страница глоссария ---------- */
+.compact-head { padding-bottom: 72px; }
+.compact-head h1 { font-size: 2.3rem; margin-bottom: 10px; }
+.compact-head .lead { margin-bottom: 20px; }
+.searchbar input { width: 100%; max-width: 720px; font: 400 1.15rem/1.3 var(--sans); padding: 16px 18px; border-radius: 10px; border: 2px solid transparent;
+  background: #fff; color: var(--ink); }
+.searchbar input:focus { border-color: var(--stamp); box-shadow: 0 0 0 4px rgba(20,128,74,.25); outline: none; }
+.g-status { color: #AEB4B0; font-size: .9rem; margin: 12px 0 0; }
+.linkbtn { font: inherit; color: #6CD69A; background: none; border: 0; padding: 0; margin-left: 8px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.linkbtn:hover { color: #fff; }
+.warn-inline { color: #F2C66D; }
+
+.g-filters { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.g-topics { display: flex; flex-wrap: wrap; gap: 6px; }
+.g-topic { font: 500 .9rem/1 var(--sans); border: 1px solid var(--line); background: #fff; color: var(--ink-2); padding: 8px 12px; border-radius: 999px; cursor: pointer; }
+.g-topic span { color: var(--ink-3); margin-left: 4px; font-weight: 400; }
+.g-topic:hover { border-color: var(--ink-3); }
+.g-topic.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.g-topic.active span { color: #AEB4B0; }
+.g-select { display: flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--ink-2); }
+.g-select select { width: auto; padding: 7px 10px; }
+
+.g-list { margin: 6px 0 24px; }
+.g-term { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(220px, 1.5fr) auto; gap: 18px; align-items: start; padding: 14px 4px; border-bottom: 1px solid var(--line); }
+.g-term:last-child { border-bottom: 0; }
+.g-zh { display: grid; gap: 2px; }
+.g-han { font: 500 1.35rem/1.25 var(--sans); }
+.g-py { color: var(--ink-2); font-size: .9rem; }
+.g-ru { font-size: 1rem; }
+.g-src { display: block; color: var(--ink-3); font-size: .82rem; margin-top: 3px; }
+.g-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; max-width: 300px; }
+.g-tag { font-size: .8rem; color: var(--ink-2); background: #ECEEED; padding: 3px 8px; border-radius: 4px; }
+.g-badge { font-size: .8rem; color: var(--ink-2); border: 1px solid var(--line); padding: 2px 8px; border-radius: 999px; }
+.g-badge.ok { color: var(--stamp); border-color: #B9E0C7; background: var(--stamp-tint); font-weight: 600; }
+.g-edit { font-size: .8rem; color: var(--stamp); text-decoration: underline; text-underline-offset: 3px; }
+.g-count { font: 600 .85rem/1 var(--sans); color: #fff; background: var(--ink); padding: 4px 8px; border-radius: 4px; }
+.empty { color: var(--ink-2); padding: 24px 0; }
+
+#g-text { margin-top: 12px; }
+mark.g-hit { background: var(--g-contacts); padding: 1px 3px; border-radius: 3px; cursor: help; font-family: inherit; }
+mark.g-hit.ok { background: var(--stamp-tint); }
+.g-gloss { font: 500 .72em/1 var(--sans); color: var(--stamp); margin-left: 4px; }
+
+.g-scope { max-width: 640px; }
+.g-formats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.g-format { text-align: left; font: inherit; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; cursor: pointer; display: grid; gap: 6px; color: var(--ink); }
+.g-format b { font: 600 1.05rem/1.2 var(--serif); }
+.g-format span { color: var(--ink-2); font-size: .88rem; }
+.g-format:hover { border-color: var(--stamp); background: var(--stamp-tint); }
+
+@media (max-width: 720px) {
+  .g-term { grid-template-columns: 1fr; gap: 8px; }
+  .g-meta { justify-content: flex-start; max-width: none; }
+  .toolnav { margin-top: -8px; }
+}
