@@ -95,3 +95,11 @@ mark.off { background: none; outline: 1px dashed #aaa; text-decoration: line-thr
 .bar { height: 4px; background: #eef1f6; border-radius: 2px; overflow: hidden; }
 .bar div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
 footer { padding: 10px 20px 30px; }
+
+.modes { display: flex; gap: 6px; margin-bottom: 16px; }
+.mode-btn { font: inherit; font-weight: 600; border: 1px solid var(--line); background: #fff; padding: 9px 18px; border-radius: 8px; cursor: pointer; color: var(--muted); }
+.mode-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.options { margin: 4px 0 10px; }
+.radio { display: block; font-weight: 400; font-size: 14px; margin: 4px 0; cursor: pointer; }
+.small-drop { padding: 18px; }
+.ok { color: #18794e; font-weight: 600; }

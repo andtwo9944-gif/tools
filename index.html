@@ -18,6 +18,12 @@
 </header>
 
 <main class="wrap">
+  <nav class="modes" role="tablist">
+    <button class="mode-btn active" data-mode="mode-anon" role="tab">Обезличить</button>
+    <button class="mode-btn" data-mode="mode-restore" role="tab">Вернуть данные</button>
+  </nav>
+
+  <div id="mode-anon" class="mode">
   <section class="card">
     <h2><span class="step">1</span>Загрузите документы</h2>
     <div id="drop" class="drop" tabindex="0" role="button" aria-label="Выбрать файлы">
@@ -37,6 +43,16 @@
         <textarea id="always-hide" rows="4" placeholder="Проект «Альфа»&#10;Сидоренко"></textarea></label>
       <label>Не скрывать<small>Например, название вашей компании или фамилия подписанта, которую можно оставить.</small>
         <textarea id="never-hide" rows="4" placeholder="ООО «Наша компания»"></textarea></label>
+    </div>
+    <div class="lists options">
+      <fieldset class="type-group"><legend>Вид меток</legend>
+        <label class="radio"><input type="radio" name="tagStyle" value="ru"> <b>[ФИО 1]</b>: удобно читать</label>
+        <label class="radio"><input type="radio" name="tagStyle" value="code"> <b>[PER_1]</b>: для перевода, переводчики их не портят</label>
+      </fieldset>
+      <fieldset class="type-group"><legend>PDF сохранять как</legend>
+        <label class="radio"><input type="radio" name="pdfAs" value="pdf"> PDF из картинок: текст нельзя скопировать</label>
+        <label class="radio"><input type="radio" name="pdfAs" value="docx"> Документ Word с текстом: для перевода и возврата данных</label>
+      </fieldset>
     </div>
     <p id="config-note" class="muted"></p>
     <button id="analyze-btn" class="btn primary main-action" disabled>Найти конфиденциальные данные</button>
@@ -74,11 +90,39 @@
     <ul id="output-list" class="files"></ul>
     <div class="actions">
       <button id="download-all" class="btn primary" hidden>Скачать всё архивом</button>
-      <button id="download-key" class="btn ghost" title="Какая метка что заменила. Храните отдельно от обезличенных файлов.">Таблица соответствия меток</button>
+      <button id="download-key" class="btn">Скачать ключ для возврата данных</button>
     </div>
-    <p class="note">Автоматический поиск может что-то пропустить. Перед отправкой просмотрите результат.
-      Таблица соответствия содержит исходные данные, поэтому храните её отдельно и никому не пересылайте вместе с документами.</p>
+    <p class="note">Автоматический поиск может что-то пропустить. Перед отправкой просмотрите результат.<br>
+      Ключ нужен, чтобы потом вернуть данные в документ (вкладка «Вернуть данные»). В нём исходные данные, поэтому храните его у себя и не пересылайте вместе с документами.</p>
   </section>
+  </div>
+
+  <div id="mode-restore" class="mode" hidden>
+  <section class="card">
+    <h2><span class="step">1</span>Загрузите ключ</h2>
+    <div id="key-drop" class="drop small-drop" tabindex="0" role="button">
+      <strong>Перетащите ключ сюда</strong> или нажмите, чтобы выбрать
+      <small>Файл «ключ_КОНФИДЕНЦИАЛЬНО_….csv», который вы скачали при обезличивании. Его можно поправить в Excel, например вписать имя латиницей в столбец «Вернуть как». Сохраняйте как «Книга Excel (.xlsx)» или «CSV UTF-8», иначе пропадут китайские символы.</small>
+    </div>
+    <input id="key-input" type="file" accept=".csv,.xlsx,.txt" hidden>
+    <p id="key-status" class="muted">Ключ не загружен.</p>
+  </section>
+  <section class="card">
+    <h2><span class="step">2</span>Загрузите документы с метками</h2>
+    <div id="restore-drop" class="drop" tabindex="0" role="button">
+      <strong>Перетащите документы сюда</strong> или нажмите, чтобы выбрать
+      <small>Обезличенные или уже переведённые файлы Word (.docx), Excel (.xlsx), текст (.txt).</small>
+    </div>
+    <input id="restore-input" type="file" multiple accept=".docx,.xlsx,.txt,.pdf" hidden>
+    <ul id="restore-list" class="files"></ul>
+    <div id="restore-notes"></div>
+    <div class="actions">
+      <button id="restore-btn" class="btn primary main-action" disabled>Вернуть данные</button>
+      <button id="restore-clear" class="btn ghost">Очистить список</button>
+    </div>
+    <p class="muted small">Данные возвращаются в том виде, как записаны в ключе (столбец «Вернуть как»). Падежи и форма слова не подстраиваются под перевод.</p>
+  </section>
+  </div>
 </main>
 
 <div id="busy" class="busy" hidden>

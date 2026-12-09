@@ -14,4 +14,10 @@ window.ANON_CONFIG = {
   // Типы данных, выключенные по умолчанию. Возможные значения:
   // PERSON, DOB, PHONE, EMAIL, ADDRESS, PASSPORT, SNILS, INN, KPP, OGRN, BIK, ACCOUNT, CARD, ORG, MONEY
   disabledTypes: [],
+
+  // Вид меток по умолчанию: 'ru' — [ФИО 1], 'code' — [PER_1] (для перевода)
+  tagStyle: 'ru',
+
+  // Как сохранять PDF по умолчанию: 'pdf' — картинки, 'docx' — документ Word с текстом
+  pdfAs: 'pdf',
 };
