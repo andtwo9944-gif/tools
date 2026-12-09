@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' blob: data:; worker-src 'self' blob:">
+<title>Обезличивание документов</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Обезличивание документов</h1>
+    <p class="privacy"><span class="lock" aria-hidden="true"></span>Файлы обрабатываются прямо в браузере и никуда не отправляются.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2><span class="step">1</span>Загрузите документы</h2>
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="Выбрать файлы">
+      <strong>Перетащите файлы сюда</strong> или нажмите, чтобы выбрать
+      <small>Word (.docx), Excel (.xlsx), PDF, текст (.txt). Можно несколько файлов сразу.</small>
+    </div>
+    <input id="file-input" type="file" multiple accept=".docx,.xlsx,.pdf,.txt" hidden>
+    <p id="files-empty" class="muted">Файлы не выбраны.</p>
+    <ul id="file-list" class="files"></ul>
+  </section>
+
+  <section class="card" id="settings">
+    <h2><span class="step">2</span>Что скрывать</h2>
+    <div id="types" class="types"></div>
+    <div class="lists">
+      <label>Всегда скрывать<small>Слова и фразы, по одной на строке. Например, название проекта или редкая фамилия.</small>
+        <textarea id="always-hide" rows="4" placeholder="Проект «Альфа»&#10;Сидоренко"></textarea></label>
+      <label>Не скрывать<small>Например, название вашей компании или фамилия подписанта, которую можно оставить.</small>
+        <textarea id="never-hide" rows="4" placeholder="ООО «Наша компания»"></textarea></label>
+    </div>
+    <p id="config-note" class="muted"></p>
+    <button id="analyze-btn" class="btn primary main-action" disabled>Найти конфиденциальные данные</button>
+    <p id="stale-note" class="note" hidden>Файлы или настройки изменились. Нажмите «Найти» ещё раз.</p>
+  </section>
+
+  <section class="card" id="results" hidden>
+    <h2><span class="step">3</span>Проверьте, что будет скрыто</h2>
+    <p id="results-summary"></p>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="tab-list" role="tab">Список</button>
+      <button class="tab" data-tab="tab-preview" role="tab">Текст с подсветкой</button>
+    </div>
+    <div id="tab-list" class="tab-panel">
+      <input id="filter" type="search" placeholder="Поиск по найденному" class="filter">
+      <div id="entity-list"></div>
+    </div>
+    <div id="tab-preview" class="tab-panel" hidden>
+      <p class="muted">Нажмите на выделенный фрагмент, чтобы не скрывать его (или снова скрывать).</p>
+      <select id="preview-file"></select>
+      <div id="preview" class="preview"></div>
+    </div>
+    <form id="add-word" class="add-word">
+      <input id="add-word-input" placeholder="Что-то пропущено? Введите слово, и оно тоже будет скрыто">
+      <button class="btn">Добавить</button>
+    </form>
+    <div class="actions">
+      <button id="anonymize-btn" class="btn primary main-action">Обезличить</button>
+      <button id="reanalyze" class="btn ghost main-action">Искать заново</button>
+    </div>
+  </section>
+
+  <section class="card" id="output" hidden>
+    <h2><span class="step">4</span>Готово</h2>
+    <ul id="output-list" class="files"></ul>
+    <div class="actions">
+      <button id="download-all" class="btn primary" hidden>Скачать всё архивом</button>
+      <button id="download-key" class="btn ghost" title="Какая метка что заменила. Храните отдельно от обезличенных файлов.">Таблица соответствия меток</button>
+    </div>
+    <p class="note">Автоматический поиск может что-то пропустить. Перед отправкой просмотрите результат.
+      Таблица соответствия содержит исходные данные, поэтому храните её отдельно и никому не пересылайте вместе с документами.</p>
+  </section>
+</main>
+
+<div id="busy" class="busy" hidden>
+  <div class="busy-box"><div class="spinner"></div><p id="busy-text"></p><div class="bar"><div id="busy-bar"></div></div></div>
+</div>
+
+<footer class="wrap muted small">Работает без интернета. Исходный код и инструкция лежат в репозитории.</footer>
+
+<script src="config.js"></script>
+<script src="dist/app.js"></script>
+</body>
+</html>
