@@ -59,13 +59,17 @@
           <textarea id="never-hide" rows="3" placeholder="ООО «Наша компания»"></textarea></label>
       </div>
       <div class="lists options">
-        <fieldset class="choice"><legend>Вид меток</legend>
-          <label class="radio"><input type="radio" name="tagStyle" value="ru"><span><span class="stamp">[ФИО 1]</span> удобно читать</span></label>
-          <label class="radio"><input type="radio" name="tagStyle" value="code"><span><span class="stamp">[PER_1]</span> для перевода: переводчики их не меняют</span></label>
+        <fieldset class="choice"><legend>Чем заменить данные</legend>
+          <label class="radio"><input type="radio" name="tagStyle" value="ru"><span><b>Понятными метками</b> <span class="stamp">[ФИО 1]</span> <span class="stamp">[ТЕЛЕФОН 1]</span>
+            <span class="hint">Если документ остаётся на русском. Сразу видно, что было скрыто.</span></span></label>
+          <label class="radio"><input type="radio" name="tagStyle" value="code"><span><b>Кодами для перевода</b> <span class="stamp">[PER_1]</span> <span class="stamp">[TEL_1]</span>
+            <span class="hint">Если документ пойдёт на перевод. Переводчик не изменит коды, и потом данные можно будет вернуть по ключу.</span></span></label>
         </fieldset>
-        <fieldset class="choice"><legend>PDF сохранять как</legend>
-          <label class="radio"><input type="radio" name="pdfAs" value="pdf"><span>PDF из картинок: текст нельзя скопировать</span></label>
-          <label class="radio"><input type="radio" name="pdfAs" value="docx"><span>Документ Word с текстом: для перевода и возврата данных</span></label>
+        <fieldset class="choice"><legend>Как сохранить PDF</legend>
+          <label class="radio"><input type="radio" name="pdfAs" value="pdf"><span><b>Картинками в PDF</b>
+            <span class="hint">Текст нельзя выделить или скопировать. Подходит, чтобы отправить документ.</span></span></label>
+          <label class="radio"><input type="radio" name="pdfAs" value="docx"><span><b>Документом Word</b>
+            <span class="hint">Текст можно перевести, а потом вернуть данные по ключу.</span></span></label>
         </fieldset>
       </div>
       <p id="config-note" class="muted small"></p>

@@ -115,6 +115,9 @@ input[type=checkbox], input[type=radio] { accent-color: var(--stamp); width: 16p
 .lists small { display: block; font-weight: 400; color: var(--ink-2); margin: 2px 0 6px; font-size: .85rem; }
 .radio { display: flex; gap: 10px; align-items: baseline; font-size: .92rem; margin: 8px 0; cursor: pointer; }
 .radio input { transform: translateY(3px); flex: none; }
+.radio b { font-weight: 600; margin-right: 4px; }
+.hint { display: block; color: var(--ink-2); font-size: .85rem; margin-top: 3px; }
+.radio + .radio { margin-top: 12px; }
 .stamp { display: inline-block; font: 600 .8rem/1.2 var(--sans); color: var(--stamp); background: var(--stamp-tint); border: 1px solid #B9E0C7; border-radius: 4px; padding: 1px 6px; margin-right: 4px; }
 textarea, input[type=search], input:not([type]), select { width: 100%; font: inherit; font-size: .95rem; padding: 9px 12px; border: 1px solid #C8CDCA; border-radius: 8px; background: #fff; color: var(--ink); }
 textarea { resize: vertical; }
