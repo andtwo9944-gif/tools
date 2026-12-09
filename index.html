@@ -6,122 +6,138 @@
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' blob: data:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' blob: data:; worker-src 'self' blob:">
 <title>Обезличивание документов</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='3' width='22' height='26' rx='2' fill='%23fff' stroke='%23111312' stroke-width='2'/%3E%3Crect x='9' y='10' width='14' height='4' fill='%23111312'/%3E%3Crect x='9' y='17' width='9' height='4' fill='%2314804A'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <h1>Обезличивание документов</h1>
-    <p class="privacy"><span class="lock" aria-hidden="true"></span>Файлы обрабатываются прямо в браузере и никуда не отправляются.</p>
+<header class="masthead">
+  <div class="wrap masthead-grid">
+    <div class="intro">
+      <h1>Обезличивание документов</h1>
+      <p class="lead">Находит и скрывает имена, телефоны, паспорта, адреса и реквизиты в файлах Word, Excel, PDF и обычных текстовых файлах. Понимает русский, китайский и английский.</p>
+      <p class="privacy"><span class="lock" aria-hidden="true"></span>Файлы обрабатываются на вашем компьютере и никуда не отправляются</p>
+    </div>
+    <figure class="specimen" aria-label="Пример: персональные данные в договоре заменяются метками">
+      <div class="specimen-sheet">
+        <p class="spec-title">Договор поставки № 15/2024</p>
+        <p>Покупатель: <span class="rd" style="--i:0" data-tag="[ФИО 1]">Петров Сергей Николаевич</span></p>
+        <p>Паспорт: <span class="rd" style="--i:1" data-tag="[ПАСПОРТ 1]">45 08 № 123456</span></p>
+        <p>联系人：<span class="rd" style="--i:2" data-tag="[ФИО 2]">王小明</span>　手机：<span class="rd" style="--i:3" data-tag="[ТЕЛЕФОН 1]">138 1234 5678</span></p>
+        <p>Contact: <span class="rd" style="--i:4" data-tag="[ФИО 3]">Sarah Johnson</span></p>
+        <span class="seal" aria-hidden="true">Обезличено</span>
+      </div>
+    </figure>
   </div>
 </header>
 
 <main class="wrap">
-  <nav class="modes" role="tablist">
+  <nav class="folder-tabs" role="tablist" aria-label="Режим">
     <button class="mode-btn active" data-mode="mode-anon" role="tab">Обезличить</button>
     <button class="mode-btn" data-mode="mode-restore" role="tab">Вернуть данные</button>
   </nav>
 
-  <div id="mode-anon" class="mode">
-  <section class="card">
-    <h2><span class="step">1</span>Загрузите документы</h2>
-    <div id="drop" class="drop" tabindex="0" role="button" aria-label="Выбрать файлы">
-      <strong>Перетащите файлы сюда</strong> или нажмите, чтобы выбрать
-      <small>Word (.docx), Excel (.xlsx), PDF, текст (.txt). Можно несколько файлов сразу.</small>
-    </div>
-    <input id="file-input" type="file" multiple accept=".docx,.xlsx,.pdf,.txt" hidden>
-    <p id="files-empty" class="muted">Файлы не выбраны.</p>
-    <ul id="file-list" class="files"></ul>
-  </section>
+  <div id="mode-anon" class="mode sheet">
+    <section class="step">
+      <h2><span class="num">1</span>Загрузите документы</h2>
+      <div id="drop" class="drop" tabindex="0" role="button" aria-label="Выбрать файлы">
+        <span class="drop-icon" aria-hidden="true"></span>
+        <span><strong>Перетащите файлы сюда</strong> или нажмите, чтобы выбрать</span>
+        <small>Word (.docx), Excel (.xlsx), PDF, текст (.txt). Можно несколько файлов сразу.</small>
+      </div>
+      <input id="file-input" type="file" multiple accept=".docx,.xlsx,.pdf,.txt" hidden>
+      <p id="files-empty" class="muted">Файлы пока не выбраны.</p>
+      <ul id="file-list" class="files"></ul>
+    </section>
 
-  <section class="card" id="settings">
-    <h2><span class="step">2</span>Что скрывать</h2>
-    <div id="types" class="types"></div>
-    <div class="lists">
-      <label>Всегда скрывать<small>Слова и фразы, по одной на строке. Например, название проекта или редкая фамилия.</small>
-        <textarea id="always-hide" rows="4" placeholder="Проект «Альфа»&#10;Сидоренко"></textarea></label>
-      <label>Не скрывать<small>Например, название вашей компании или фамилия подписанта, которую можно оставить.</small>
-        <textarea id="never-hide" rows="4" placeholder="ООО «Наша компания»"></textarea></label>
-    </div>
-    <div class="lists options">
-      <fieldset class="type-group"><legend>Вид меток</legend>
-        <label class="radio"><input type="radio" name="tagStyle" value="ru"> <b>[ФИО 1]</b>: удобно читать</label>
-        <label class="radio"><input type="radio" name="tagStyle" value="code"> <b>[PER_1]</b>: для перевода, переводчики их не портят</label>
-      </fieldset>
-      <fieldset class="type-group"><legend>PDF сохранять как</legend>
-        <label class="radio"><input type="radio" name="pdfAs" value="pdf"> PDF из картинок: текст нельзя скопировать</label>
-        <label class="radio"><input type="radio" name="pdfAs" value="docx"> Документ Word с текстом: для перевода и возврата данных</label>
-      </fieldset>
-    </div>
-    <p id="config-note" class="muted"></p>
-    <button id="analyze-btn" class="btn primary main-action" disabled>Найти конфиденциальные данные</button>
-    <p id="stale-note" class="note" hidden>Файлы или настройки изменились. Нажмите «Найти» ещё раз.</p>
-  </section>
+    <section class="step" id="settings">
+      <h2><span class="num">2</span>Что скрывать</h2>
+      <div id="types" class="types"></div>
+      <div class="lists">
+        <label>Всегда скрывать<small>Слова и фразы, по одной на строке. Например, название проекта или редкая фамилия.</small>
+          <textarea id="always-hide" rows="3" placeholder="Проект «Альфа»&#10;Сидоренко"></textarea></label>
+        <label>Не скрывать<small>Например, название вашей компании или фамилия подписанта.</small>
+          <textarea id="never-hide" rows="3" placeholder="ООО «Наша компания»"></textarea></label>
+      </div>
+      <div class="lists options">
+        <fieldset class="choice"><legend>Вид меток</legend>
+          <label class="radio"><input type="radio" name="tagStyle" value="ru"><span><span class="stamp">[ФИО 1]</span> удобно читать</span></label>
+          <label class="radio"><input type="radio" name="tagStyle" value="code"><span><span class="stamp">[PER_1]</span> для перевода: переводчики их не меняют</span></label>
+        </fieldset>
+        <fieldset class="choice"><legend>PDF сохранять как</legend>
+          <label class="radio"><input type="radio" name="pdfAs" value="pdf"><span>PDF из картинок: текст нельзя скопировать</span></label>
+          <label class="radio"><input type="radio" name="pdfAs" value="docx"><span>Документ Word с текстом: для перевода и возврата данных</span></label>
+        </fieldset>
+      </div>
+      <p id="config-note" class="muted small"></p>
+      <button id="analyze-btn" class="btn primary main-action" disabled>Найти конфиденциальные данные</button>
+      <p id="stale-note" class="note" hidden>Файлы или настройки изменились. Нажмите «Найти» ещё раз.</p>
+    </section>
 
-  <section class="card" id="results" hidden>
-    <h2><span class="step">3</span>Проверьте, что будет скрыто</h2>
-    <p id="results-summary"></p>
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-tab="tab-list" role="tab">Список</button>
-      <button class="tab" data-tab="tab-preview" role="tab">Текст с подсветкой</button>
-    </div>
-    <div id="tab-list" class="tab-panel">
-      <input id="filter" type="search" placeholder="Поиск по найденному" class="filter">
-      <div id="entity-list"></div>
-    </div>
-    <div id="tab-preview" class="tab-panel" hidden>
-      <p class="muted">Нажмите на выделенный фрагмент, чтобы не скрывать его (или снова скрывать).</p>
-      <select id="preview-file"></select>
-      <div id="preview" class="preview"></div>
-    </div>
-    <form id="add-word" class="add-word">
-      <input id="add-word-input" placeholder="Что-то пропущено? Введите слово, и оно тоже будет скрыто">
-      <button class="btn">Добавить</button>
-    </form>
-    <div class="actions">
-      <button id="anonymize-btn" class="btn primary main-action">Обезличить</button>
-      <button id="reanalyze" class="btn ghost main-action">Искать заново</button>
-    </div>
-  </section>
+    <section class="step" id="results" hidden>
+      <h2><span class="num">3</span>Проверьте, что будет скрыто</h2>
+      <p id="results-summary"></p>
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="tab-list" role="tab">Список</button>
+        <button class="tab" data-tab="tab-preview" role="tab">Текст с подсветкой</button>
+      </div>
+      <div id="tab-list" class="tab-panel">
+        <input id="filter" type="search" placeholder="Поиск по найденному" class="filter">
+        <div id="entity-list"></div>
+      </div>
+      <div id="tab-preview" class="tab-panel" hidden>
+        <p class="muted small">Нажмите на выделенный фрагмент, чтобы не скрывать его. Повторное нажатие вернёт скрытие.</p>
+        <select id="preview-file"></select>
+        <div id="preview" class="preview"></div>
+      </div>
+      <form id="add-word" class="add-word">
+        <input id="add-word-input" placeholder="Что-то пропущено? Введите слово, и оно тоже будет скрыто">
+        <button class="btn">Добавить</button>
+      </form>
+      <div class="actions">
+        <button id="anonymize-btn" class="btn primary main-action">Обезличить</button>
+        <button id="reanalyze" class="btn ghost main-action">Искать заново</button>
+      </div>
+    </section>
 
-  <section class="card" id="output" hidden>
-    <h2><span class="step">4</span>Готово</h2>
-    <ul id="output-list" class="files"></ul>
-    <div class="actions">
-      <button id="download-all" class="btn primary" hidden>Скачать всё архивом</button>
-      <button id="download-key" class="btn">Скачать ключ для возврата данных</button>
-    </div>
-    <p class="note">Автоматический поиск может что-то пропустить. Перед отправкой просмотрите результат.<br>
-      Ключ нужен, чтобы потом вернуть данные в документ (вкладка «Вернуть данные»). В нём исходные данные, поэтому храните его у себя и не пересылайте вместе с документами.</p>
-  </section>
+    <section class="step" id="output" hidden>
+      <h2><span class="num">4</span>Готово</h2>
+      <ul id="output-list" class="files"></ul>
+      <div class="actions">
+        <button id="download-all" class="btn primary" hidden>Скачать всё архивом</button>
+        <button id="download-key" class="btn">Скачать ключ для возврата данных</button>
+      </div>
+      <p class="note">Автоматический поиск может что-то пропустить, поэтому перед отправкой просмотрите результат.
+        Ключ нужен, чтобы потом вернуть данные в документ (вкладка «Вернуть данные»). В нём исходные данные: храните его у себя и не пересылайте вместе с документами.</p>
+    </section>
   </div>
 
-  <div id="mode-restore" class="mode" hidden>
-  <section class="card">
-    <h2><span class="step">1</span>Загрузите ключ</h2>
-    <div id="key-drop" class="drop small-drop" tabindex="0" role="button">
-      <strong>Перетащите ключ сюда</strong> или нажмите, чтобы выбрать
-      <small>Файл «ключ_КОНФИДЕНЦИАЛЬНО_….csv», который вы скачали при обезличивании. Его можно поправить в Excel, например вписать имя латиницей в столбец «Вернуть как». Сохраняйте как «Книга Excel (.xlsx)» или «CSV UTF-8», иначе пропадут китайские символы.</small>
-    </div>
-    <input id="key-input" type="file" accept=".csv,.xlsx,.txt" hidden>
-    <p id="key-status" class="muted">Ключ не загружен.</p>
-  </section>
-  <section class="card">
-    <h2><span class="step">2</span>Загрузите документы с метками</h2>
-    <div id="restore-drop" class="drop" tabindex="0" role="button">
-      <strong>Перетащите документы сюда</strong> или нажмите, чтобы выбрать
-      <small>Обезличенные или уже переведённые файлы Word (.docx), Excel (.xlsx), текст (.txt).</small>
-    </div>
-    <input id="restore-input" type="file" multiple accept=".docx,.xlsx,.txt,.pdf" hidden>
-    <ul id="restore-list" class="files"></ul>
-    <div id="restore-notes"></div>
-    <div class="actions">
-      <button id="restore-btn" class="btn primary main-action" disabled>Вернуть данные</button>
-      <button id="restore-clear" class="btn ghost">Очистить список</button>
-    </div>
-    <p class="muted small">Данные возвращаются в том виде, как записаны в ключе (столбец «Вернуть как»). Падежи и форма слова не подстраиваются под перевод.</p>
-  </section>
+  <div id="mode-restore" class="mode sheet" hidden>
+    <section class="step">
+      <h2><span class="num">1</span>Загрузите ключ</h2>
+      <div id="key-drop" class="drop compact" tabindex="0" role="button">
+        <span class="drop-icon key" aria-hidden="true"></span>
+        <span><strong>Перетащите ключ сюда</strong> или нажмите, чтобы выбрать</span>
+        <small>Файл «ключ_КОНФИДЕНЦИАЛЬНО_….csv», скачанный при обезличивании. В Excel можно поправить столбец «Вернуть как», например вписать имя латиницей. Сохраняйте как «Книга Excel (.xlsx)» или «CSV UTF-8», иначе пропадут китайские символы.</small>
+      </div>
+      <input id="key-input" type="file" accept=".csv,.xlsx,.txt" hidden>
+      <p id="key-status" class="muted">Ключ не загружен.</p>
+    </section>
+    <section class="step">
+      <h2><span class="num">2</span>Загрузите документы с метками</h2>
+      <div id="restore-drop" class="drop" tabindex="0" role="button">
+        <span class="drop-icon" aria-hidden="true"></span>
+        <span><strong>Перетащите документы сюда</strong> или нажмите, чтобы выбрать</span>
+        <small>Обезличенные или уже переведённые файлы Word (.docx), Excel (.xlsx), текст (.txt).</small>
+      </div>
+      <input id="restore-input" type="file" multiple accept=".docx,.xlsx,.txt,.pdf" hidden>
+      <ul id="restore-list" class="files"></ul>
+      <div id="restore-notes"></div>
+      <div class="actions">
+        <button id="restore-btn" class="btn primary main-action" disabled>Вернуть данные</button>
+        <button id="restore-clear" class="btn ghost">Очистить список</button>
+      </div>
+      <p class="muted small">Данные возвращаются в том виде, как записаны в ключе (столбец «Вернуть как»). Падежи и форма слова не подстраиваются под перевод.</p>
+    </section>
   </div>
 </main>
 
@@ -129,7 +145,7 @@
   <div class="busy-box"><div class="spinner"></div><p id="busy-text"></p><div class="bar"><div id="busy-bar"></div></div></div>
 </div>
 
-<footer class="wrap muted small">Работает без интернета. Исходный код и инструкция лежат в репозитории.</footer>
+<footer class="wrap footer">Работает без интернета. Исходный код и инструкция лежат в репозитории.</footer>
 
 <script src="config.js"></script>
 <script src="app.js"></script>

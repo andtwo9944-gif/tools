@@ -76,7 +76,7 @@
 
 ## Для разработчиков
 
-Сайт — это файлы в корне: `index.html`, `app.js`, `style.css`, `config.js`, а также шрифты (`*.pfb`, `*.ttf`) и модули `*.wasm` для pdf.js. Исходный код лежит в `src/`.
+Сайт — это файлы в корне: `index.html`, `app.js`, `style.css`, `config.js`, шрифты страницы (`bitter.woff`, `fira-*.woff`), а также шрифты (`*.pfb`, `*.ttf`) и модули `*.wasm` для pdf.js. Исходный код лежит в `src/`.
 
 ```
 npm install        # esbuild, pdfjs-dist, jszip, pdf-lib
@@ -92,4 +92,4 @@ npm run build      # собирает app.js, встраивает китайс�
 
 После изменения файлов в `src/` выполните `npm run build` и закоммитьте `app.js`.
 
-Сторонние библиотеки: [pdf.js](https://github.com/mozilla/pdf.js) (Apache-2.0), [JSZip](https://stuk.github.io/jszip/) (MIT), [pdf-lib](https://pdf-lib.js.org/) (MIT). Таблицы кодировок Adobe: см. `LICENSE_CMAPS`.
+Сторонние библиотеки: [pdf.js](https://github.com/mozilla/pdf.js) (Apache-2.0), [JSZip](https://stuk.github.io/jszip/) (MIT), [pdf-lib](https://pdf-lib.js.org/) (MIT). Таблицы кодировок Adobe: см. `LICENSE_CMAPS`. Шрифты Bitter и Fira Sans распространяются по лицензии SIL Open Font License (`LICENSE_FONT_*.txt`).
