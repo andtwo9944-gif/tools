@@ -25,5 +25,5 @@ window.ANON_CONFIG = {
   glossarySheetId: '1YqYkoPvb0cirj-46IwXyy7S4cDlxxcBmHavXk1KmWDM',
 
   // Не скрывать при обезличивании термины из глоссария (true / false)
-  glossaryNeverHide: true,
+  glossaryNeverHide: false,
 };
